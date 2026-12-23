@@ -1,8 +1,11 @@
-from intermedio_db import *
+import json
+
+from intermedio_db import atualiza_livro, cadastra_livro_db, livros_db
 from gerenciar_usuarios import Usuarios
 
 class Visualizar():
 
+    @staticmethod
     def exibir_livros():
         print("-"*50)
         print("Listando os livros cadastrados na base de dados:")
@@ -10,6 +13,7 @@ class Visualizar():
         for indice, livro in enumerate(livros_db(), start=1):
             print(f"{indice} - Título: {livro['nome']} \n Autor: {livro['autor']} - ISBN: {livro['isbn']}\n")
 
+    @staticmethod
     def listar_emprestimos():
         print("-"*50)
         print("Listando todos os livros com empréstimo:")
@@ -18,6 +22,7 @@ class Visualizar():
             if(livro.get("Emprestado por") != None):
                 print(f"{indice} - Título: {livro['nome']} \n Autor: {livro['autor']} - ISBN: {livro['isbn']}\n Emprestado para: {livro['Emprestado por']}\n")
 
+    @staticmethod
     def listar_disponibilidade():
         print("-"*50)
         print("Listando todos os livros disponíveis:")
@@ -26,6 +31,7 @@ class Visualizar():
             if(livro.get("Emprestado por") == None):
                 print(f"{indice} - Título: {livro['nome']} \n Autor: {livro['autor']} - ISBN: {livro['isbn']}\n")
 
+    @staticmethod
     def procurar_livros(info:str) ->int:
         indice = []
         for key, livro in enumerate(livros_db()):
@@ -34,6 +40,7 @@ class Visualizar():
                     indice.append(key)
         return indice[0]
     
+    @staticmethod
     def buscar_livros(info):
         resultados = []
         for livro in livros_db():
@@ -47,12 +54,14 @@ class Visualizar():
 
 class Livros():   
 
+    @staticmethod
     def adicionar_livro(titulo, autor, isbn):
         print("Adicionando novo livro")
         livro = json.dumps({"nome": titulo, "autor": autor, "isbn": isbn}, ensure_ascii=False)
         cadastra_livro_db(livro)
         print(f"Livro '{titulo}' de {autor} com ISBN {isbn} adicionado com sucesso.")
 
+    @staticmethod
     def atualizar_livro(info:str):
         indice = Visualizar.procurar_livros(info)
         print("Qual dado deseja atualizar? ", end=" ")
@@ -65,6 +74,7 @@ class Livros():
         print(f" Livro atualizado com sucesso para {nova_lista[indice][dado]}")
         
 
+    @staticmethod
     def excluir_livro(info: str):
         indice = Visualizar.procurar_livros(info)
         nova_lista = livros_db()
@@ -75,6 +85,7 @@ class Livros():
 
 class Biblioteca:
 
+    @staticmethod
     def emprestar_livro(usuario):
         print("Empréstimo de um livro")
         Visualizar.listar_disponibilidade()     
@@ -89,6 +100,7 @@ class Biblioteca:
         atualiza_livro(nova_lista)
         print(f"Livro {livros_db()[indice]['nome']} emprestado para {usuario}")
 
+    @staticmethod
     def devolver_livro():
         Visualizar.listar_emprestimos()
         print("Qual livro deseja devolver (Digite o índice)?")

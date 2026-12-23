@@ -1,6 +1,6 @@
 import sys
 import time
-from gerenciar_livros import *
+from gerenciar_livros import Biblioteca, Livros, Visualizar
 from gerenciar_usuarios import Usuarios
 
 def interface(retorno):
