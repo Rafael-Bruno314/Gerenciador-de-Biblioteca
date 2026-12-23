@@ -1,9 +1,9 @@
-import intermedio_db
 import json
 import time
 
 class Usuarios:
 
+    @staticmethod
     def adicionar_usuarios(nome) -> str:
         with open("usuarios.txt", "r", encoding='utf-8',errors='ignore') as arquivo:
             db_antes = arquivo.read()
@@ -15,6 +15,7 @@ class Usuarios:
         print(f"Usuário {usuario} adicionado com sucesso!")
         return usuario
     
+    @staticmethod
     def exibir_usuario():
         print("-"*30)
         print("usuários cadastrados:")
@@ -22,6 +23,7 @@ class Usuarios:
         for indice, usuario in enumerate(usuarios_db(), start=1):
             print(f"{indice} - {usuario}\n")
 
+    @staticmethod
     def pesquisar_usuario(user):
         temp_user = ""
         for indice, usuario in enumerate(usuarios_db()):
